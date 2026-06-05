@@ -1,0 +1,88 @@
+/* ProgressBar.css */
+.progress-bar-container {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.progress-bar-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.phase-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+/* Connector line between steps */
+.phase-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: calc(50% + 14px);
+  right: calc(-50% + 14px);
+  height: 1px;
+  background: var(--border-default);
+  transition: background 0.4s;
+  z-index: 0;
+}
+
+.phase-step.completed:not(:last-child)::after {
+  background: var(--color-lead);
+}
+
+.phase-dot-wrap {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 6px;
+}
+
+.phase-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border-default);
+  background: var(--bg-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.35s ease;
+}
+
+.phase-dot.completed {
+  border-color: var(--color-lead);
+  background: var(--color-lead);
+  color: #fff;
+}
+
+.phase-dot.active {
+  border-color: var(--color-lead);
+  background: var(--bg-base);
+  color: var(--color-lead);
+  box-shadow: 0 0 0 4px var(--color-lead-dim), 0 0 16px var(--color-lead-glow);
+  animation: cardGlow 2s ease infinite;
+}
+
+.phase-dot.idle {
+  border-color: var(--border-default);
+  color: var(--text-muted);
+}
+
+.phase-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 0.3s;
+}
+
+.phase-step.completed .phase-label { color: var(--color-lead); }
+.phase-step.active .phase-label { color: var(--text-primary); }
+.phase-step.idle .phase-label { color: var(--text-muted); }
